@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amma Food – Eat with Love, Live with Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.6.0/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTum8aW7B1u4J7UQTVx6jzU7r0q8AMFQb0yJ0e7KBL" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">🍱</div>
+      <span class="logo-text">Amma <span>Food</span></span>
+    </a>
+    <div class="nav-links" id="mainNav">
+      <a onclick="showPage('home')" class="active" data-page="home">Home</a>
+      <a onclick="showPage('health-profile')" data-page="health-profile">My Profile</a>
+      <a onclick="showPage('symptoms')" data-page="symptoms">Symptoms</a>
+      <a onclick="showPage('recommendations')" data-page="recommendations">Food Guide</a>
+      <a onclick="showPage('recipes')" data-page="recipes">Recipes</a>
+      <a onclick="showPage('daily-routine')" data-page="daily-routine">Daily Routine</a>
+      <a onclick="showPage('history')" data-page="history">History</a>
+    </div>
+    <div class="nav-right">
+      <button class="btn-voice" onclick="toggleVoice()" title="Voice Assistant"><i class="fas fa-microphone"></i></button>
+      <button class="btn-notif" onclick="toggleNotif()"><i class="fas fa-bell"></i><span class="badge">3</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="notif-panel" id="notifPanel">
+  <h3>Notifications <button class="notif-close" onclick="toggleNotif()"><i class="fas fa-times"></i></button></h3>
+  <div class="notif-item"><h5>🌅 Good Morning! Time to eat.</h5><p>Have a warm bowl of oats with banana. Your body needs energy to start the day, amma knows best!</p><div class="notif-time">9:00 AM · Today</div></div>
+  <div class="notif-item green-n"><h5>💊 Diabetes Tip</h5><p>Avoid white rice at lunch. Try brown rice or millet instead — they release sugar slowly into your blood.</p><div class="notif-time">12:30 PM · Today</div></div>
+  <div class="notif-item"><h5>🌙 Don't skip dinner!</h5><p>Even if you are not hungry, have a light meal. Skipping dinner can make you more hungry tomorrow morning.</p><div class="notif-time">8:00 PM · Yesterday</div></div>
+  <div class="notif-item green-n"><h5>✅ Weekly Streak: 5 days!</h5><p>You followed your meal plan for 5 days. Keep it going — your health is improving!</p><div class="notif-time">2 days ago</div></div>
+</div>
+
+<!-- REMINDER TOAST -->
+<div class="reminder-toast" id="reminderToast">
+  <div class="rt-icon">🍱</div>
+  <div>
+    <h5>Amma says: Time to eat!</h5>
+    <p>It's 1 PM. Have you had your lunch? A healthy meal is waiting for you 💛</p>
+  </div>
+</div>
+
+<!-- VOICE ASSISTANT -->
+<div class="voice-modal">
+  <div class="voice-bubble" id="voiceBubble">
+    <h4>🎙 Amma Voice Assistant</h4>
+    <p id="voiceText">Hello! I am your personal food guide. Ask me anything about your diet, health, or today's meals!</p>
+    <div class="wave-anim">
+      <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+  </div>
+  <button class="voice-fab" onclick="toggleVoice()"><i class="fas fa-microphone"></i></button>
+</div>
+
+<!-- ===== PAGE 1: HOME ===== -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🌿 Your personal health companion</div>
+    <h1>Eat with <span>Love</span>,<br>Live with <span>Health</span></h1>
+    <p>Amma Food understands your health, listens to your body, and recommends the right food — just like a loving mother who always knows what you need.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('register')">🌱 Start Your Journey</button>
+      <button class="btn-secondary" onclick="showPage('symptoms')">🔍 Check Symptoms First</button>
+      <button class="btn-share" onclick="copyShareLink()">🔗 Share with Friends</button>
+    </div>
+    <div class="share-area">
+      <span>Share this page:</span>
+      <input type="text" id="shareLinkText" readonly onclick="this.select()" aria-label="Shareable link">
+    </div>
+    <div class="floating-foods">
+      <div class="food-float"><span class="emoji">🥗</span><p>Salads</p></div>
+      <div class="food-float"><span class="emoji">🍲</span><p>Dal</p></div>
+      <div class="food-float"><span class="emoji">🥣</span><p>Oats</p></div>
+      <div class="food-float"><span class="emoji">🫐</span><p>Fruits</p></div>
+      <div class="food-float"><span class="emoji">🥛</span><p>Milk</p></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Why Amma Food?</h2>
+    <p class="section-sub">Built with love for every member of your family</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon fi-saffron">🎙️</div>
+        <h3>Voice Friendly</h3>
+        <p>Can't type? Just speak! Our voice assistant understands Tamil, Hindi, and English to guide you through every step.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">🏥</div>
+        <h3>Health Conditions</h3>
+        <p>Personalized food guidance for Diabetes, BP, PCOS, Acidity, Thyroid, and many more conditions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-saffron">🔮</div>
+        <h3>Symptom Prediction</h3>
+        <p>Not sure what condition you have? Tell us your symptoms and we predict possible health conditions instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">🕐</div>
+        <h3>Time-based Meals</h3>
+        <p>Separate recommendations for Morning, Afternoon, Evening Snacks, and Night. Right food at the right time.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-saffron">❤️</div>
+        <h3>Emotional Support</h3>
+        <p>Caring reminders that feel like a loving message — "Did you eat today?" — because we genuinely care about you.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">📊</div>
+        <h3>Track & Improve</h3>
+        <p>Visual daily charts, meal history, and weight management guidance to track your health journey over time.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#fff;padding:60px 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div style="max-width:1200px;margin:0 auto;">
+      <div class="conditions-title">We support these health conditions 🩺</div>
+      <div class="conditions-row">
+        <div class="cond-pill" onclick="showPage('recommendations')">🩸 Diabetes</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">💓 High BP</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">🌸 PCOS</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">🔥 Acidity</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">🦋 Thyroid</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">⚖️ Obesity</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">🫀 Cholesterol</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">🦴 Arthritis</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">🤰 Pregnancy</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">👶 Children</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">👴 Elderly Care</div>
+        <div class="cond-pill" onclick="showPage('recommendations')">💪 Weight Loss</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Meal Timing Guide</h2>
+    <p class="section-sub">Right food at the right time heals from within</p>
+    <div class="timing-grid">
+      <div class="timing-card tc-morning" onclick="showPage('recommendations')"><h3>🌅 Morning</h3><p>7 AM – 9 AM · Light & energizing</p><i class="fas fa-sun tc-icon"></i></div>
+      <div class="timing-card tc-afternoon" onclick="showPage('recommendations')"><h3>☀️ Afternoon</h3><p>12 PM – 2 PM · Balanced meal</p><i class="fas fa-cloud-sun tc-icon"></i></div>
+      <div class="timing-card tc-snack" onclick="showPage('recommendations')"><h3>🍎 Evening Snack</h3><p>4 PM – 6 PM · Light & healthy</p><i class="fas fa-leaf tc-icon"></i></div>
+      <div class="timing-card tc-night" onclick="showPage('recommendations')"><h3>🌙 Night</h3><p>7 PM – 9 PM · Easy to digest</p><i class="fas fa-moon tc-icon"></i></div>
+    </div>
+  </div>
+
+  <div style="padding:0 2rem 60px;">
+    <div class="emotional-banner">
+      <h2>🤱 Amma always knows best</h2>
+      <p>Just like a mother who asks "Did you eat?" every day, Amma Food sends you caring reminders, celebrates your progress, and gently nudges you when you skip a meal. Because your health matters more than anything.</p>
+      <button class="btn-primary" onclick="showPage('register')">Join Amma Food Family 💛</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: REGISTER ===== -->
+<div id="page-register" class="page">
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-hero">
+        <h2>Join Amma Food Family</h2>
+        <p>Create your health profile in a few easy steps. You can use Tamil or English for voice navigation.</p>
+      </div>
+      <div class="auth-icon">🌱</div>
+      <h2>Create Your Profile</h2>
+      <p class="subtitle">Let Amma get to know you better</p>
+      <div class="steps-bar">
+        <div class="step-dot active" id="sd1">1</div>
+        <div class="step-line" id="sl1"></div>
+        <div class="step-dot" id="sd2">2</div>
+        <div class="step-line" id="sl2"></div>
+        <div class="step-dot" id="sd3">3</div>
+      </div>
+      <!-- Step 1: Personal Info -->
+      <div id="reg-step1">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input class="form-control" type="text" id="reg-name" placeholder="உங்கள் பெயர் / Your name">
+          <span class="field-err" id="err-name"></span>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Age *</label>
+            <input class="form-control" type="number" id="reg-age" placeholder="Age" min="1" max="120">
+            <span class="field-err" id="err-age"></span>
+          </div>
+          <div class="form-group">
+            <label>Gender *</label>
+            <select class="form-control" id="reg-gender">
+              <option value="">-- Select --</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+            <span class="field-err" id="err-gender"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input class="form-control" type="tel" id="reg-mobile" placeholder="+91 XXXXXXXXXX">
+          <span class="field-err" id="err-mobile"></span>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input class="form-control" type="email" id="reg-email" placeholder="you@example.com">
+          <span class="field-err" id="err-email"></span>
+        </div>
+        <button class="btn-primary btn-full mt-16" onclick="nextStep(2)">Next: Health Info →</button>
+      </div>
+
+      <!-- Step 2: Body & Password -->
+      <div id="reg-step2" style="display:none;">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Height (cm) *</label>
+            <input class="form-control" type="number" id="reg-height" placeholder="e.g. 165" min="50" max="250">
+            <span class="field-err" id="err-height"></span>
+          </div>
+          <div class="form-group">
+            <label>Weight (kg) *</label>
+            <input class="form-control" type="number" id="reg-weight" placeholder="e.g. 60" min="10" max="300">
+            <span class="field-err" id="err-weight"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input class="form-control" type="password" id="reg-password" placeholder="Minimum 6 characters">
+          <span class="field-err" id="err-password"></span>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input class="form-control" type="password" id="reg-confirm" placeholder="Repeat password">
+          <span class="field-err" id="err-confirm"></span>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:16px;">
+          <button class="btn-secondary" style="flex:1" onclick="nextStep(1)">← Back</button>
+          <button class="btn-primary" style="flex:2" onclick="nextStep(3)">Next: Preferences →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Diet & Conditions -->
+      <div id="reg-step3" style="display:none;">
+        <div class="form-group">
+          <label>Diet Type *</label>
+          <div class="diet-options" id="reg-diet-opts" style="margin-top:8px;">
+            <div class="diet-opt" onclick="selectDiet(this)">Vegetarian</div>
+            <div class="diet-opt" onclick="selectDiet(this)">Vegan</div>
+            <div class="diet-opt" onclick="selectDiet(this)">Non-Veg</div>
+            <div class="diet-opt" onclick="selectDiet(this)">Eggetarian</div>
+          </div>
+          <span class="field-err" id="err-diet"></span>
+        </div>
+        <div class="form-group" style="margin-top:8px;">
+          <label>Health Condition (select all that apply)</label>
+          <div class="health-tags" id="reg-condition-opts" style="margin-top:8px;">
+            <div class="htag" onclick="toggleTag(this)">Diabetes</div>
+            <div class="htag" onclick="toggleTag(this)">High BP</div>
+            <div class="htag" onclick="toggleTag(this)">PCOS</div>
+            <div class="htag" onclick="toggleTag(this)">Acidity</div>
+            <div class="htag" onclick="toggleTag(this)">Thyroid</div>
+            <div class="htag" onclick="toggleTag(this)">Cholesterol</div>
+            <div class="htag" onclick="toggleTag(this)">None</div>
+          </div>
+        </div>
+        <div class="form-group" style="margin-top:16px;">
+          <label>Health Goal</label>
+          <select class="form-control" id="reg-goal">
+            <option value="">-- Select your goal --</option>
+            <option>Stay Healthy</option>
+            <option>Lose Weight</option>
+            <option>Gain Weight</option>
+            <option>Manage Diabetes</option>
+            <option>Manage BP</option>
+            <option>Manage PCOS</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px;">
+          <button class="btn-secondary" style="flex:1" onclick="nextStep(2)">← Back</button>
+          <button class="btn-primary" style="flex:2" onclick="completeRegister()">🎉 Complete Profile</button>
+        </div>
+      </div>
+      <div class="auth-footer mt-16">Already registered? <a onclick="showPage('home')">Go to Home</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 4: HEALTH PROFILE ===== -->
+<div id="page-health-profile" class="page">
+  <!-- Welcome Banner shown right after register -->
+  <div id="profileWelcomeBanner" style="display:none;background:linear-gradient(135deg,#2E7D32,#66BB6A);color:#fff;text-align:center;padding:20px 2rem;">
+    <p style="font-size:1.1rem;font-weight:700;">🎉 Registration Successful! Welcome to Amma Food Family!</p>
+    <p style="font-size:0.9rem;opacity:0.9;margin-top:4px;">Please complete your health profile below to get personalized food recommendations.</p>
+  </div>
+  <div class="profile-hero">
+    <div class="profile-avatar" id="prof-avatar">👤</div>
+    <h2 id="prof-name">Your Profile</h2>
+    <p id="prof-summary">Complete your profile to get started</p>
+  </div>
+  <div class="profile-content">
+    <!-- Stats Row - dynamically updated -->
+    <div class="stats-row">
+      <div class="stat-box"><span class="sv" id="stat-height">—</span><div class="sl">Height (cm)</div></div>
+      <div class="stat-box"><span class="sv" id="stat-weight">—</span><div class="sl">Weight (kg)</div></div>
+      <div class="stat-box"><span class="sv" id="stat-bmi">—</span><div class="sl">BMI</div></div>
+      <div class="stat-box"><span class="sv" id="stat-age">—</span><div class="sl">Age</div></div>
+      <div class="stat-box"><span class="sv" id="stat-condition">—</span><div class="sl">Condition</div></div>
+    </div>
+
+    <div class="profile-card">
+      <h3>✏️ Personal Information</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="prof-name-inp" placeholder="Enter your name"></div>
+        <div class="form-group"><label>Age</label><input type="number" id="prof-age-inp" placeholder="Your age" min="1" max="120"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Gender</label>
+          <select id="prof-gender-inp">
+            <option value="">-- Select --</option>
+            <option>Female</option><option>Male</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Mobile</label><input type="tel" id="prof-mobile-inp" placeholder="+91 XXXXXXXXXX"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Height (cm)</label><input type="number" id="prof-height-inp" placeholder="e.g. 165" oninput="updateBMI()"></div>
+        <div class="form-group"><label>Weight (kg)</label><input type="number" id="prof-weight-inp" placeholder="e.g. 60" oninput="updateBMI()"></div>
+      </div>
+      <div class="form-group" style="margin-top:8px;">
+        <div style="background:var(--saffron-light);border-radius:10px;padding:12px 16px;font-size:0.9rem;color:var(--saffron-dark);font-weight:700;" id="bmi-display">BMI: Fill height & weight to calculate</div>
+      </div>
+      <div class="form-group"><label>Health Goal</label>
+        <select id="prof-goal-inp">
+          <option value="">-- Select your goal --</option>
+          <option>Stay Healthy</option>
+          <option>Lose Weight</option>
+          <option>Gain Weight</option>
+          <option>Manage Diabetes</option>
+          <option>Manage BP</option>
+          <option>Manage PCOS</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <h3>🥗 Diet Preferences</h3>
+      <p style="font-size:0.875rem;color:var(--text-light);margin-bottom:14px;">Select the type of food you eat:</p>
+      <div class="diet-options" id="prof-diet-opts">
+        <div class="diet-opt" onclick="selectDiet(this)">Vegetarian</div>
+        <div class="diet-opt" onclick="selectDiet(this)">Vegan</div>
+        <div class="diet-opt" onclick="selectDiet(this)">Non-Veg</div>
+        <div class="diet-opt" onclick="selectDiet(this)">Eggetarian</div>
+        <div class="diet-opt" onclick="selectDiet(this)">South Indian</div>
+        <div class="diet-opt" onclick="selectDiet(this)">North Indian</div>
+      </div>
+    </div>
+
+    <div class="profile-card">
+      <h3>🏥 Health Conditions</h3>
+      <p style="font-size:0.875rem;color:var(--text-light);margin-bottom:14px;">Select all that apply to you:</p>
+      <div class="health-tags" id="prof-condition-opts">
+        <div class="htag" onclick="toggleTag(this)">Diabetes</div>
+        <div class="htag" onclick="toggleTag(this)">High BP</div>
+        <div class="htag" onclick="toggleTag(this)">PCOS</div>
+        <div class="htag" onclick="toggleTag(this)">Acidity</div>
+        <div class="htag" onclick="toggleTag(this)">Thyroid</div>
+        <div class="htag" onclick="toggleTag(this)">Cholesterol</div>
+        <div class="htag" onclick="toggleTag(this)">Arthritis</div>
+        <div class="htag" onclick="toggleTag(this)">Obesity</div>
+        <div class="htag" onclick="toggleTag(this)">None</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+      <button class="btn-primary" style="flex:2;min-width:200px;" onclick="saveProfile()">💾 Save Health Profile</button>
+      <button class="btn-secondary" style="flex:1;min-width:140px;" onclick="showPage('recommendations')">See My Food Guide →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: SYMPTOMS ===== -->
+<div id="page-symptoms" class="page">
+  <div class="symptoms-hero">
+    <h2>🔍 Symptom Checker</h2>
+    <p>Tell us how you feel — Amma will figure out what your body needs</p>
+  </div>
+  <div class="symptoms-content">
+    <div class="profile-card">
+      <h3>🎙️ Describe your symptoms</h3>
+      <div class="form-group"><textarea rows="3" placeholder="Type or speak your symptoms here... e.g. I feel tired all the time, I have frequent thirst and urination..."></textarea></div>
+      <button class="voice-input-btn"><i class="fas fa-microphone"></i> Tap to speak your symptoms</button>
+    </div>
+    <div class="profile-card">
+      <h3>Select all symptoms you have:</h3>
+      <div class="symptom-grid">
+        <div class="symptom-card selected" onclick="toggleSymptom(this)"><span class="icon">😴</span><p>Always Tired</p></div>
+        <div class="symptom-card selected" onclick="toggleSymptom(this)"><span class="icon">💧</span><p>Frequent Thirst</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🚽</span><p>Frequent Urination</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🤕</span><p>Headache</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">😵</span><p>Dizziness</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">⚖️</span><p>Weight Gain</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">📉</span><p>Weight Loss</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🔥</span><p>Heartburn</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🫀</span><p>High BP Feeling</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🌸</span><p>Irregular Period</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🦷</span><p>Slow Healing</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🌡️</span><p>Fever / Chills</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">🤢</span><p>Nausea</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">💪</span><p>Joint Pain</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">👁️</span><p>Blurred Vision</p></div>
+        <div class="symptom-card" onclick="toggleSymptom(this)"><span class="icon">😰</span><p>Excessive Sweat</p></div>
+      </div>
+      <button class="btn-primary mt-24 btn-full" onclick="predictCondition()">🔮 Predict My Condition</button>
+    </div>
+    <div class="predict-result" id="predictResult" style="display:none;">
+      <h3><i class="fas fa-stethoscope"></i> Possible Conditions Detected</h3>
+      <p style="color:var(--text-mid);margin-bottom:16px;font-size:0.9rem;">Based on your symptoms, these conditions may apply. Please consult a doctor for confirmation.</p>
+      <div class="condition-found">
+        <span class="cf-pill">🩸 Diabetes (High Probability)</span>
+        <span class="cf-pill">💧 Dehydration</span>
+        <span class="cf-pill">⚖️ Pre-Diabetes</span>
+      </div>
+      <button class="btn-primary" onclick="showPage('recommendations')" style="margin-top:16px;">See Food Recommendations →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 6: FOOD RECOMMENDATIONS ===== -->
+<div id="page-recommendations" class="page">
+  <div class="rec-hero">
+    <h2>🥗 Your Personalized Food Guide</h2>
+    <p>Curated for Priya · Diabetes · Vegetarian · Age 32</p>
+  </div>
+  <div class="rec-content">
+    <div class="filter-bar">
+      <span style="font-weight:700;color:var(--text-mid);font-size:0.875rem;">Filter:</span>
+      <div class="filter-chip active" onclick="filterFood(this,'all')">All</div>
+      <div class="filter-chip" onclick="filterFood(this,'morning')">🌅 Morning</div>
+      <div class="filter-chip" onclick="filterFood(this,'afternoon')">☀️ Lunch</div>
+      <div class="filter-chip" onclick="filterFood(this,'snack')">🍎 Snack</div>
+      <div class="filter-chip" onclick="filterFood(this,'night')">🌙 Dinner</div>
+      <div class="filter-chip" onclick="filterFood(this,'diabetic')">🩸 Diabetic Safe</div>
+      <div class="filter-chip" onclick="filterFood(this,'weightloss')">⚖️ Weight Loss</div>
+    </div>
+    <div class="food-cards-grid" id="foodCardsGrid">
+      <div class="food-card" onclick="showPage('food-details')">
+        <div class="food-card-img">🥣<div class="food-card-badge">🩸 Diabetes Safe</div></div>
+        <div class="food-card-body">
+          <h3>Steel Cut Oats with Chia</h3>
+          <p>Slow-releasing complex carbs that keep blood sugar stable all morning long.</p>
+          <div class="food-tags"><span class="ftag">Low GI</span><span class="ftag">High Fibre</span><span class="ftag">Morning</span></div>
+          <div class="food-meta"><span>⏰ 15 min</span><span>🔥 210 cal</span><span class="rating">⭐ 4.9</span></div>
+        </div>
+      </div>
+      <div class="food-card" onclick="showPage('food-details')">
+        <div class="food-card-img">🫘<div class="food-card-badge">✅ Recommended</div></div>
+        <div class="food-card-body">
+          <h3>Sprouted Moong Salad</h3>
+          <p>Rich in protein and fibre. Controls hunger and keeps blood sugar in check.</p>
+          <div class="food-tags"><span class="ftag">High Protein</span><span class="ftag">Lunch</span><span class="ftag">Low Sugar</span></div>
+          <div class="food-meta"><span>⏰ 10 min</span><span>🔥 180 cal</span><span class="rating">⭐ 4.8</span></div>
+        </div>
+      </div>
+      <div class="food-card" onclick="showPage('food-details')">
+        <div class="food-card-img">🥒<div class="food-card-badge">⚖️ Weight Loss</div></div>
+        <div class="food-card-body">
+          <h3>Cucumber Raita</h3>
+          <p>Cooling and gut-friendly. Perfect diabetic snack with low glycaemic index.</p>
+          <div class="food-tags"><span class="ftag">Low Calorie</span><span class="ftag">Probiotic</span><span class="ftag">Snack</span></div>
+          <div class="food-meta"><span>⏰ 5 min</span><span>🔥 85 cal</span><span class="rating">⭐ 4.7</span></div>
+        </div>
+      </div>
+      <div class="food-card" onclick="showPage('food-details')">
+        <div class="food-card-img">🍲<div class="food-card-badge">🩸 Diabetes Safe</div></div>
+        <div class="food-card-body">
+          <h3>Drumstick Sambar with Millet</h3>
+          <p>Traditional south Indian dish with millet instead of rice. Controls sugar levels.</p>
+          <div class="food-tags"><span class="ftag">Traditional</span><span class="ftag">Low GI</span><span class="ftag">Dinner</span></div>
+          <div class="food-meta"><span>⏰ 30 min</span><span>🔥 290 cal</span><span class="rating">⭐ 4.9</span></div>
+        </div>
+      </div>
+      <div class="food-card" onclick="showPage('food-details')">
+        <div class="food-card-img">🥜<div class="food-card-badge">✅ Recommended</div></div>
+        <div class="food-card-body">
+          <h3>Roasted Peanut Chaat</h3>
+          <p>Healthy fat source that provides long-lasting energy without glucose spikes.</p>
+          <div class="food-tags"><span class="ftag">Healthy Fat</span><span class="ftag">Evening Snack</span></div>
+          <div class="food-meta"><span>⏰ 5 min</span><span>🔥 145 cal</span><span class="rating">⭐ 4.6</span></div>
+        </div>
+      </div>
+      <div class="food-card" onclick="showPage('food-details')">
+        <div class="food-card-img">🍵<div class="food-card-badge">🌿 Herbal</div></div>
+        <div class="food-card-body">
+          <h3>Turmeric Ginger Tea</h3>
+          <p>Anti-inflammatory. Helps with insulin sensitivity and keeps digestion smooth.</p>
+          <div class="food-tags"><span class="ftag">Anti-inflammatory</span><span class="ftag">Morning</span></div>
+          <div class="food-meta"><span>⏰ 5 min</span><span>🔥 20 cal</span><span class="rating">⭐ 4.8</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 7: FOOD DETAILS ===== -->
+<div id="page-food-details" class="page">
+  <div class="food-detail-hero">
+    <div style="max-width:1000px;margin:0 auto;">
+      <button class="back-btn" onclick="showPage('recommendations')"><i class="fas fa-arrow-left"></i> Back to Food Guide</button>
+      <div class="food-detail-content">
+        <div class="food-detail-emoji">🥣</div>
+        <div class="food-detail-info">
+          <div class="food-tags" style="margin-bottom:12px;"><span class="ftag">Low GI</span><span class="ftag">High Fibre</span><span class="ftag">🩸 Diabetes Safe</span></div>
+          <h1>Steel Cut Oats with Chia Seeds</h1>
+          <p style="color:var(--text-mid);line-height:1.6;margin-top:10px;">A power-packed breakfast that releases energy slowly, keeping blood sugar stable for hours. Loved by Amma for morning nutrition.</p>
+          <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;">
+            <span style="background:var(--saffron-light);border-radius:8px;padding:8px 16px;font-size:0.875rem;font-weight:700;color:var(--saffron-dark);">🔥 210 kcal</span>
+            <span style="background:var(--green-light);border-radius:8px;padding:8px 16px;font-size:0.875rem;font-weight:700;color:var(--green);">⏰ 15 min prep</span>
+            <span style="background:#E3F2FD;border-radius:8px;padding:8px 16px;font-size:0.875rem;font-weight:700;color:#1565C0;">⭐ 4.9 rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-content">
+    <div class="detail-section">
+      <h3>💚 Health Benefits</h3>
+      <ul class="benefit-list">
+        <li>Lowers blood sugar spikes due to beta-glucan fibre content</li>
+        <li>Chia seeds add omega-3s that reduce inflammation</li>
+        <li>Keeps you full for 4-5 hours, reducing unhealthy snacking</li>
+        <li>Improves insulin sensitivity over time with regular consumption</li>
+        <li>Rich in antioxidants that protect heart health</li>
+      </ul>
+    </div>
+    <div class="detail-section">
+      <h3>🥄 Portion Size Guide</h3>
+      <div class="portion-grid">
+        <div class="portion-box"><span class="val">½ cup</span><div class="lbl">Dry oats (40g)</div></div>
+        <div class="portion-box"><span class="val">1 tbsp</span><div class="lbl">Chia seeds</div></div>
+        <div class="portion-box"><span class="val">1½ cup</span><div class="lbl">Water or milk</div></div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <h3>📊 Nutrition Facts (per serving)</h3>
+      <div class="nutrition-bar"><div class="nb-label"><span>Fibre</span><span>8g</span></div><div class="nb-track"><div class="nb-fill" style="width:75%;"></div></div></div>
+      <div class="nutrition-bar"><div class="nb-label"><span>Protein</span><span>7g</span></div><div class="nb-track"><div class="nb-fill" style="width:55%;background:linear-gradient(90deg,#FF8F00,#FFC107);"></div></div></div>
+      <div class="nutrition-bar"><div class="nb-label"><span>Carbs</span><span>30g</span></div><div class="nb-track"><div class="nb-fill" style="width:40%;background:linear-gradient(90deg,#5C6BC0,#9FA8DA);"></div></div></div>
+      <div class="nutrition-bar"><div class="nb-label"><span>Fat</span><span>5g</span></div><div class="nb-track"><div class="nb-fill" style="width:20%;background:linear-gradient(90deg,#BF360C,#FF7043);"></div></div></div>
+    </div>
+    <div class="detail-section">
+      <h3>⚠️ Daily Limits for Diabetes</h3>
+      <div style="background:var(--saffron-light);border-radius:var(--radius-sm);padding:20px;border-left:4px solid var(--saffron);">
+        <p style="font-size:0.95rem;color:var(--text-mid);line-height:1.6;">✅ <strong>Safe to have:</strong> Once per day in the morning. Do not add sugar or honey. Use unsweetened almond milk or plain water. Avoid eating with white bread or juice.</p>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="showPage('recipes')">📖 See Full Recipe →</button>
+  </div>
+</div>
+
+<!-- ===== PAGE 8: RECIPES ===== -->
+<div id="page-recipes" class="page">
+  <div class="recipe-hero">
+    <h2>📖 Traditional & Healthy Recipes</h2>
+    <p>Amma's kitchen — where health meets taste</p>
+  </div>
+  <div class="recipe-content">
+    <div class="recipe-cards">
+      <div class="recipe-card" onclick="toggleRecipe('r1')">
+        <div class="recipe-card-img">🥣</div>
+        <div class="recipe-card-body">
+          <h3>Steel Cut Oats with Chia</h3>
+          <p>A diabetic-friendly power breakfast that keeps you energized without sugar spikes.</p>
+          <div class="recipe-meta"><span>⏰ 15 min</span><span>👨‍🍳 Easy</span><span>🍽 1 serving</span></div>
+        </div>
+      </div>
+      <div class="recipe-card" onclick="toggleRecipe('r2')">
+        <div class="recipe-card-img">🍲</div>
+        <div class="recipe-card-body">
+          <h3>Drumstick Sambar</h3>
+          <p>Traditional south Indian sambar using drumstick and toor dal — packed with vitamins.</p>
+          <div class="recipe-meta"><span>⏰ 35 min</span><span>👨‍🍳 Medium</span><span>🍽 4 servings</span></div>
+        </div>
+      </div>
+      <div class="recipe-card" onclick="toggleRecipe('r3')">
+        <div class="recipe-card-img">🫘</div>
+        <div class="recipe-card-body">
+          <h3>Sprouted Moong Salad</h3>
+          <p>Light, refreshing, and protein-rich. Perfect for lunch or a healthy evening snack.</p>
+          <div class="recipe-meta"><span>⏰ 10 min</span><span>👨‍🍳 Easy</span><span>🍽 2 servings</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="recipe-detail" id="recipe-r1">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:8px;color:var(--text-dark);">🥣 Steel Cut Oats with Chia Seeds</h3>
+      <p style="color:var(--text-light);margin-bottom:24px;">Diabetic-friendly · Low GI · 210 cal</p>
+      <h4 style="font-weight:700;margin-bottom:14px;color:var(--text-dark);">🛒 Ingredients</h4>
+      <div class="ingredient-pills">
+        <span class="ing-pill">½ cup steel cut oats</span>
+        <span class="ing-pill">1 tbsp chia seeds</span>
+        <span class="ing-pill">1½ cup water</span>
+        <span class="ing-pill">1 tsp cinnamon powder</span>
+        <span class="ing-pill">5-6 almonds (crushed)</span>
+        <span class="ing-pill">½ banana (optional)</span>
+        <span class="ing-pill">1 tsp flax seeds</span>
+      </div>
+      <h4 style="font-weight:700;margin-bottom:14px;margin-top:24px;color:var(--text-dark);">📋 Cooking Method</h4>
+      <div class="recipe-steps">
+        <div class="recipe-step"><div class="step-num">1</div><div class="step-text">Soak chia seeds in ¼ cup water for 15 minutes. They will expand and form a gel — this adds fibre and omega-3s to your meal.</div></div>
+        <div class="recipe-step"><div class="step-num">2</div><div class="step-text">Bring 1¼ cups water to boil in a small saucepan over medium heat. Add the steel cut oats and reduce heat to low.</div></div>
+        <div class="recipe-step"><div class="step-num">3</div><div class="step-text">Stir in cinnamon powder. Cook for 12-15 minutes, stirring occasionally, until oats absorb the water and reach a creamy consistency.</div></div>
+        <div class="recipe-step"><div class="step-num">4</div><div class="step-text">Remove from heat and fold in the soaked chia seeds. This preserves the chia nutrients better than heating them.</div></div>
+        <div class="recipe-step"><div class="step-num">5</div><div class="step-text">Top with crushed almonds and flax seeds. Add banana slices if blood sugar is under control. Serve warm and enjoy!</div></div>
+      </div>
+      <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:16px;margin-top:20px;border-left:4px solid var(--green);">
+        <p style="font-size:0.875rem;color:var(--green);font-weight:700;">💡 Amma's Tip: Do not add sugar or honey if you are diabetic. The banana provides natural sweetness. Eat within 20 minutes of preparation for best nutrition.</p>
+      </div>
+    </div>
+    <div class="recipe-detail" id="recipe-r2">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:8px;color:var(--text-dark);">🍲 Drumstick Sambar</h3>
+      <p style="color:var(--text-light);margin-bottom:24px;">Traditional · Low GI with millet · 290 cal</p>
+      <h4 style="font-weight:700;margin-bottom:14px;color:var(--text-dark);">🛒 Ingredients</h4>
+      <div class="ingredient-pills">
+        <span class="ing-pill">1 cup toor dal</span>
+        <span class="ing-pill">2 drumsticks (cut)</span>
+        <span class="ing-pill">1 tomato</span>
+        <span class="ing-pill">1 onion</span>
+        <span class="ing-pill">2 tsp sambar powder</span>
+        <span class="ing-pill">½ tsp turmeric</span>
+        <span class="ing-pill">1 tsp mustard seeds</span>
+        <span class="ing-pill">Curry leaves</span>
+        <span class="ing-pill">Tamarind (small piece)</span>
+      </div>
+      <h4 style="font-weight:700;margin-bottom:14px;margin-top:24px;color:var(--text-dark);">📋 Cooking Method</h4>
+      <div class="recipe-steps">
+        <div class="recipe-step"><div class="step-num">1</div><div class="step-text">Wash and pressure cook toor dal with turmeric and 2 cups water for 3 whistles until soft. Mash lightly and set aside.</div></div>
+        <div class="recipe-step"><div class="step-num">2</div><div class="step-text">In a pot, heat oil. Add mustard seeds and let them splutter. Add curry leaves, chopped onion, and sauté until golden.</div></div>
+        <div class="recipe-step"><div class="step-num">3</div><div class="step-text">Add tomato pieces and cook until soft. Add drumstick pieces, sambar powder, and sauté for 2 minutes.</div></div>
+        <div class="recipe-step"><div class="step-num">4</div><div class="step-text">Add tamarind water (soak tamarind in ½ cup warm water and squeeze out juice). Boil for 10 minutes until drumstick is tender.</div></div>
+        <div class="recipe-step"><div class="step-num">5</div><div class="step-text">Add cooked dal, mix well, and simmer for 5 more minutes. Add salt to taste. Serve hot with millet (ragi or kodo) instead of white rice.</div></div>
+      </div>
+    </div>
+    <div class="recipe-detail" id="recipe-r3">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:8px;color:var(--text-dark);">🫘 Sprouted Moong Salad</h3>
+      <p style="color:var(--text-light);margin-bottom:24px;">High Protein · Easy · 180 cal</p>
+      <h4 style="font-weight:700;margin-bottom:14px;color:var(--text-dark);">🛒 Ingredients</h4>
+      <div class="ingredient-pills">
+        <span class="ing-pill">1 cup sprouted green moong</span>
+        <span class="ing-pill">1 tomato (diced)</span>
+        <span class="ing-pill">½ cucumber</span>
+        <span class="ing-pill">1 green chilli</span>
+        <span class="ing-pill">Lemon juice</span>
+        <span class="ing-pill">Salt to taste</span>
+        <span class="ing-pill">Coriander leaves</span>
+      </div>
+      <h4 style="font-weight:700;margin-bottom:14px;margin-top:24px;color:var(--text-dark);">📋 Cooking Method</h4>
+      <div class="recipe-steps">
+        <div class="recipe-step"><div class="step-num">1</div><div class="step-text">Sprout green moong by soaking overnight and letting sit for 1-2 days covered with a damp cloth until small sprouts appear.</div></div>
+        <div class="recipe-step"><div class="step-num">2</div><div class="step-text">Steam the sprouts lightly for 3 minutes — just until soft but still crunchy. Do not overcook as nutrients are lost.</div></div>
+        <div class="recipe-step"><div class="step-num">3</div><div class="step-text">Mix all chopped vegetables with the steamed sprouts. Add lemon juice, salt, and green chilli as per taste.</div></div>
+        <div class="recipe-step"><div class="step-num">4</div><div class="step-text">Garnish with fresh coriander leaves. Serve immediately for maximum nutrition. Can be stored in fridge for 2 hours.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 9: DAILY ROUTINE ===== -->
+<div id="page-daily-routine" class="page">
+  <div class="routine-hero">
+    <h2>📅 Your Daily Meal Routine</h2>
+    <p>Follow this schedule for better health · Saturday, May 23</p>
+  </div>
+  <div class="routine-content">
+    <div class="routine-chart">
+      <h3>🌟 Today's Meal Plan</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-time">6:30 AM · Wake Up</div>
+            <div class="tl-title">🌅 Morning Hydration</div>
+            <div class="tl-desc">Drink 2 glasses of warm water with lemon. This activates digestion and flushes toxins.</div>
+            <div class="tl-foods"><span class="tl-food-tag">Warm Lemon Water</span><span class="tl-food-tag">1 Amla</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-time">7:30 AM · Breakfast</div>
+            <div class="tl-title">🥣 Power Breakfast</div>
+            <div class="tl-desc">Steel cut oats with chia seeds. Low glycaemic — keeps blood sugar stable until lunch.</div>
+            <div class="tl-foods"><span class="tl-food-tag">Oats + Chia</span><span class="tl-food-tag">Almonds</span><span class="tl-food-tag">Turmeric Tea</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-content green-bg">
+            <div class="tl-time">10:30 AM · Mid-Morning</div>
+            <div class="tl-title">🍎 Healthy Snack</div>
+            <div class="tl-desc">One medium guava or an apple. High fibre fruits that do not spike sugar levels.</div>
+            <div class="tl-foods"><span class="tl-food-tag">1 Guava</span><span class="tl-food-tag">Green Tea</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-time">1:00 PM · Lunch</div>
+            <div class="tl-title">🍲 Balanced Lunch</div>
+            <div class="tl-desc">Drumstick sambar with millet roti. Protein + complex carbs for sustained afternoon energy.</div>
+            <div class="tl-foods"><span class="tl-food-tag">Millet Roti</span><span class="tl-food-tag">Drumstick Sambar</span><span class="tl-food-tag">Buttermilk</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot green"></div>
+          <div class="tl-content green-bg">
+            <div class="tl-time">4:30 PM · Evening Snack</div>
+            <div class="tl-title">🥜 Light Evening Bite</div>
+            <div class="tl-desc">Roasted peanuts or sprouted moong chaat. Healthy fats and proteins to tide you over to dinner.</div>
+            <div class="tl-foods"><span class="tl-food-tag">Peanuts (1 handful)</span><span class="tl-food-tag">Jeera Water</span></div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="tl-time">8:00 PM · Dinner</div>
+            <div class="tl-title">🌙 Light Dinner</div>
+            <div class="tl-desc">Vegetable soup with 2 multigrain rotis. Easy to digest. Eat at least 2 hours before sleeping.</div>
+            <div class="tl-foods"><span class="tl-food-tag">Veg Soup</span><span class="tl-food-tag">Multigrain Roti x2</span><span class="tl-food-tag">Curd</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="water-tracker">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;">💧 Water Tracker — Today</h3>
+      <p style="font-size:0.875rem;color:var(--text-light);margin-bottom:16px;">Target: 8 glasses. Tap each cup when you drink it.</p>
+      <div class="water-cups">
+        <span class="water-cup filled" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup filled" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup filled" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup" onclick="toggleWater(this)">🥤</span>
+        <span class="water-cup" onclick="toggleWater(this)">🥤</span>
+      </div>
+      <p style="font-size:0.875rem;color:var(--green);font-weight:700;margin-top:12px;">3 of 8 glasses done. Keep going! 💪</p>
+    </div>
+    <div style="background:#fff;border-radius:var(--radius);border:1px solid var(--border);padding:32px;margin-top:24px;">
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:20px;">📅 This Week's Progress</h3>
+      <div class="tracker-row">
+        <div class="tracker-day done">Mon<br>✓</div>
+        <div class="tracker-day done">Tue<br>✓</div>
+        <div class="tracker-day done">Wed<br>✓</div>
+        <div class="tracker-day done">Thu<br>✓</div>
+        <div class="tracker-day done">Fri<br>✓</div>
+        <div class="tracker-day today">Sat<br>⟳</div>
+        <div class="tracker-day">Sun<br>—</div>
+      </div>
+      <p style="font-size:0.875rem;color:var(--green);font-weight:700;margin-top:16px;">🎉 5-day streak! Amma is proud of you!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 10: HISTORY ===== -->
+<div id="page-history" class="page">
+  <div class="history-hero">
+    <h2>📂 Your Health History</h2>
+    <p>Track your journey — every meal, every symptom, every win</p>
+  </div>
+  <div class="history-content">
+    <div class="stats-row">
+      <div class="stat-box"><span class="sv">28</span><div class="sl">Days tracked</div></div>
+      <div class="stat-box"><span class="sv">84</span><div class="sl">Meals logged</div></div>
+      <div class="stat-box"><span class="sv">-2.5</span><div class="sl">kg lost</div></div>
+      <div class="stat-box"><span class="sv">92%</span><div class="sl">Meal adherence</div></div>
+    </div>
+    <div class="history-tabs">
+      <div class="htab active" onclick="switchHistoryTab(this,'meals')">🍽 Meals</div>
+      <div class="htab" onclick="switchHistoryTab(this,'symptoms')">🤒 Symptoms</div>
+      <div class="htab" onclick="switchHistoryTab(this,'recommendations')">📋 Recommendations</div>
+    </div>
+    <div id="hist-meals">
+      <div class="history-card">
+        <div class="hc-icon hc-saffron">🥣</div>
+        <div class="hc-body"><h4>Oats with Chia Seeds · Breakfast</h4><p>Blood sugar: 98 mg/dL before · 112 mg/dL after. Within safe range. Good choice!</p></div>
+        <div class="hc-date">Today, 7:30 AM</div>
+      </div>
+      <div class="history-card">
+        <div class="hc-icon hc-green">🍲</div>
+        <div class="hc-body"><h4>Millet Sambar Rice · Lunch</h4><p>Felt energetic after. No sugar spike. Great combination for diabetes management.</p></div>
+        <div class="hc-date">Yesterday, 1:15 PM</div>
+      </div>
+      <div class="history-card">
+        <div class="hc-icon hc-saffron">🫘</div>
+        <div class="hc-body"><h4>Sprouted Moong Salad · Evening Snack</h4><p>Felt light and refreshing. 180 cal. Followed portion recommendation exactly.</p></div>
+        <div class="hc-date">Yesterday, 4:30 PM</div>
+      </div>
+      <div class="history-card">
+        <div class="hc-icon hc-blue">🥒</div>
+        <div class="hc-body"><h4>Cucumber Raita · Evening Snack</h4><p>Cooling and digestive. Great probiotic benefit. Will repeat this week.</p></div>
+        <div class="hc-date">2 days ago, 5:00 PM</div>
+      </div>
+    </div>
+    <div id="hist-symptoms" style="display:none;">
+      <div class="history-card">
+        <div class="hc-icon hc-saffron">😴</div>
+        <div class="hc-body"><h4>Fatigue · Frequent Thirst</h4><p>Reported 2 weeks ago. Predicted: Possible Diabetes. Confirmed by doctor. Now managing with diet.</p></div>
+        <div class="hc-date">2 weeks ago</div>
+      </div>
+      <div class="history-card">
+        <div class="hc-icon hc-blue">🤕</div>
+        <div class="hc-body"><h4>Headache · Dizziness</h4><p>Reported last month. Related to low hydration. Fixed with water tracking.</p></div>
+        <div class="hc-date">1 month ago</div>
+      </div>
+    </div>
+    <div id="hist-recommendations" style="display:none;">
+      <div class="history-card">
+        <div class="hc-icon hc-green">📋</div>
+        <div class="hc-body"><h4>Diabetes Diet Plan · Week 4</h4><p>Low GI focus. Millet substitution. 92% adherence. Blood sugar improving steadily.</p></div>
+        <div class="hc-date">This week</div>
+      </div>
+      <div class="history-card">
+        <div class="hc-icon hc-saffron">📋</div>
+        <div class="hc-body"><h4>Initial Food Assessment</h4><p>Symptoms analysed. Condition: Diabetes Type 2. Diet type: Vegetarian. First plan created.</p></div>
+        <div class="hc-date">4 weeks ago</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

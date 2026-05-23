@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amma Food - Health Profile</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>❤️ Amma Food</h1>
+    <p>Food that cares like Amma</p>
+    <div class="header-actions">
+      <a class="nav-link" href="index.html">← Back to Amma Home</a>
+      <div id="userNav" class="user-nav"></div>
+    </div>
+  </header>
+
+  <section class="profile settings">
+    <h2>👤 Your Health Profile</h2>
+    <p id="welcomeText" class="profile-welcome"></p>
+    <input id="name" placeholder="Enter your name" />
+    <input id="age" type="number" placeholder="Enter your age" />
+    <select id="diet">
+      <option value="">Select Diet</option>
+      <option value="veg">Vegetarian</option>
+      <option value="nonveg">Non-Vegetarian</option>
+    </select>
+
+    <input id="symptoms" placeholder="Enter symptoms (eg: tired, thirsty)" />
+    <button onclick="saveProfile()">Save Profile</button>
+    <button onclick="predictCondition()">Ask Amma</button>
+    <button onclick="startVoice()">🎤 Speak</button>
+
+    <p id="conditionResult"></p>
+    <p id="profileTip" class="profile-tip"></p>
+    <div id="profileSummary" class="profile-summary"></div>
+    <button class="secondary-button" onclick="logout()">Logout</button>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ like Amma</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
